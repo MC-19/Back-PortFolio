@@ -8,8 +8,8 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe());
 
   app.enableCors({
-    origin: ['https://mario-cristian-dascalu.netlify.app'],
-    methods: ['POST', 'GET', 'OPTIONS'], // Asegúrate de incluir OPTIONS
+    origin: ['https://mario-cristian-dascalu.netlify.app', 'http://localhost:5173'],
+    methods: ['POST', 'GET', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
   });
 

@@ -12,6 +12,7 @@ export class ContactController {
 
     await this.mailService.sendMail({
       to: (process.env.EMAIL_TO ?? process.env.EMAIL_USER) as string,
+      replyTo: email,
       subject: `Mensaje de ${name} - ${subject}`,
       html: `
         <div style="font-family: 'Inter', 'Segoe UI', sans-serif; background-color: #0f0f0f; padding: 2rem;">

@@ -15,13 +15,14 @@ export class MailService {
     this.resend = new Resend(process.env.RESEND_API_KEY);
   }
 
-  async sendMail(options: { to: string; subject: string; html: string }) {
+  async sendMail(options: { to: string; replyTo?: string; subject: string; html: string }) {
     const from =
       process.env.EMAIL_FROM ?? `"MC Portfolio" <onboarding@resend.dev>`;
 
     const result = await this.resend.emails.send({
       from,
       to: options.to,
+      replyTo: options.replyTo,
       subject: options.subject,
       html: options.html,
     });
